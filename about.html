@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Premanathan . A</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * {margin:0; padding:0; box-sizing:border-box;}
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #0d0d14;
+    color: #eee;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  nav {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 50px;
+    background: rgba(20,20,35,0.6); backdrop-filter: blur(5px);
+    position:fixed; width:100%; top:0; z-index:999;
+  }
+  nav h2 { color:#00ffff; font-family:'Orbitron', sans-serif; }
+  nav ul { list-style:none; display:flex; gap:30px; }
+  nav ul li a {
+    text-decoration:none; color:#eee; transition:.3s;
+  }
+  nav ul li a:hover { color:#00ffff; }
+
+  .section-header {
+    text-align:center;
+    margin-top:120px;
+    margin-bottom:50px;
+    font-size:2rem;
+    color:#00cccc;
+    font-family:'Orbitron', sans-serif;
+  }
+
+  .about {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,255,255,0.1);
+    border-radius:15px;
+    padding:25px;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Fade-in text */
+  .fade-text { 
+    opacity: 0; 
+    transform: translateY(10px); 
+    transition: opacity 1.5s ease, transform 1.5s ease; /* slow fade-in */
+  }
+
+  .fade-text.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card h3 { color:#00cccc; margin-bottom:10px; font-family:'Orbitron', sans-serif; }
+  .card p, .card ul { color:#ddd; line-height:1.5; }
+  .card ul { padding-left:20px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>Premanathan . A</h2>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<h2 class="section-header">ABOUT ME</h2>
+
+<section class="about">
+  <div class="card">
+    <h3 class="fade-text">Professional Bio</h3>
+    <p class="fade-text">I am a passionate Biomedical Engineer integrating AI in medical imaging. My goal is to bridge technology and patient care through R&D, creating innovative healthcare solutions.</p>
+  </div>
+
+  <div class="card">
+    <h3 class="fade-text">Education</h3>
+    <ul>
+      <li class="fade-text">B.E Biomedical Engineering at PSR Engineering College</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 class="fade-text">Experience / Internship</h3>
+    <ul>
+      <li class="fade-text">Rado Labs, Chennai – Learned radiological equipment handling and data analysis (10-day internship)</li>
+      <li class="fade-text">Web-based Patient Symptom Checker – Developed a triage system suggesting specialist doctors</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 class="fade-text">Technical Skills</h3>
+    <ul>
+      <li class="fade-text">Python</li>
+      <li class="fade-text">MATLAB</li>
+      <li class="fade-text">AutoCAD / SolidWorks</li>
+      <li class="fade-text">Arduino / Embedded Systems</li>
+      <li class="fade-text">Machine Learning in Healthcare</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 class="fade-text">Hobbies</h3>
+    <p class="fade-text">Playing Chess, Reading, Exploring New Technologies</p>
+  </div>
+</section>
+
+<script>
+  // IntersectionObserver for fade-in text
+  const fadeItems = document.querySelectorAll('.fade-text');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold:0.2 });
+
+  fadeItems.forEach(item => observer.observe(item));
+</script>
+
+</body>
+</html>
